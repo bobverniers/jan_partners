@@ -36,8 +36,9 @@ export async function updateSession(request: NextRequest) {
   const signedIn = Boolean(data?.claims);
   const onLogin = request.nextUrl.pathname.startsWith("/login");
   const onApply = request.nextUrl.pathname.startsWith("/apply");
+  const onKeepAlive = request.nextUrl.pathname === "/api/keep-alive";
 
-  if (!signedIn && !onLogin && !onApply) {
+  if (!signedIn && !onLogin && !onApply && !onKeepAlive) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     return NextResponse.redirect(url);
